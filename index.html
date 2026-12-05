@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="ECLIPSE AIM LAB. Flick y tracking en una arena simple, negra y rápida.">
+  <title>ECLIPSE AIM LAB</title>
+  <link rel="icon" href="assets/eclipse-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="intro" id="intro" aria-label="Carga de ECLIPSE AIM LAB">
+    <div class="eclipse-loader" aria-hidden="true">
+      <img class="intro-mark" src="assets/eclipse-mark.svg" alt="">
+      <span class="eclipse-shadow"></span>
+      <span class="eclipse-glint eclipse-glint-a"></span>
+      <span class="eclipse-glint eclipse-glint-b"></span>
+    </div>
+    <div class="intro-title" aria-label="ECLIPSE">ECLIPSE</div>
+  </section>
+
+  <div class="app-shell" id="appShell" aria-hidden="true">
+    <header class="home-header">
+      <a class="brand" href="#" aria-label="ECLIPSE AIM LAB"><img src="assets/eclipse-mark.svg" alt=""><span>ECLIPSE <b>AIM LAB</b></span></a>
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="true" aria-label="Apagar música de fondo">♫ MÚSICA · ON</button>
+      <div class="home-score" aria-live="polite"><span class="score-label">PUNTUACIÓN PERSONAL</span><strong id="homeScore">0</strong><span class="record-toast" id="recordToast">NUEVA MARCA</span></div>
+    </header>
+    <main class="home">
+      <section class="home-intro">
+        <p class="eyebrow">ENTRENAMIENTO DE PUNTERÍA</p>
+        <h1>Apunta.<br><span>Mejora.</span></h1>
+        <p class="home-copy">Elige un ejercicio. Entra al campo. Hazlo mejor que la última vez.</p>
+      </section>
+      <section class="training-list" aria-label="Entrenamientos">
+        <article class="training-group">
+          <div class="group-heading"><h2>Flick</h2><span>4 EJERCICIOS</span></div>
+          <button class="training-row" data-drill="flick-single"><span class="row-mark">○</span><span><b>One Tap</b><small>Un objetivo nuevo en cada impacto.</small></span><span class="row-arrow">→</span></button>
+          <button class="training-row" data-drill="flick-five"><span class="row-mark">○</span><span><b>Five Pack</b><small>Rompe cinco y aparece otra tanda.</small></span><span class="row-arrow">→</span></button>
+          <button class="training-row" data-drill="grid-shot"><span class="row-mark">▦</span><span><b>Grid Shot</b><small>Nueve objetivos; completa la cuadrícula una y otra vez.</small></span><span class="row-arrow">→</span></button>
+          <button class="training-row" data-drill="flick-3x3"><span class="row-mark">▦</span><span><b>3×3</b><small>Tres objetivos saltan entre nueve posiciones.</small></span><span class="row-arrow">→</span></button>
+        </article>
+        <article class="training-group">
+          <div class="group-heading"><h2>Tracking</h2><span>2 EJERCICIOS</span></div>
+          <button class="training-row" data-drill="track-strafe"><span class="row-mark">↗</span><span><b>Strafe / Vector</b><small>Trayectos rectos, rápidos y con rebotes.</small></span><span class="row-arrow">→</span></button>
+          <button class="training-row" data-drill="track-wave"><span class="row-mark">〰</span><span><b>Freeform / Wave</b><small>Sigue una ruta veloz que cambia de rumbo.</small></span><span class="row-arrow">→</span></button>
+        </article>
+      </section>
+      <footer class="home-footer"><nav class="profile-links" aria-label="Perfiles de Roblox"><a href="https://www.roblox.com/es/users/1635133689/profile" target="_blank" rel="noreferrer">xBL41Sx</a><a href="https://www.roblox.com/es/users/1012028559/profile" target="_blank" rel="noreferrer">016</a><a href="https://www.roblox.com/es/users/7516908034/profile" target="_blank" rel="noreferrer">purpled</a><a href="https://www.roblox.com/es/users/2221535493/profile" target="_blank" rel="noreferrer">shadow</a></nav><span>CRÉDITOS · xBL41Sx · 016 · shadow · purpled</span></footer>
+    </main>
+  </div>
+
+  <section class="game-layer hidden" id="gameLayer" role="dialog" aria-modal="true" aria-label="Entrenamiento">
+    <header class="game-header">
+      <div class="game-brand"><img src="assets/eclipse-mark.svg" alt=""><span>ECLIPSE AIM LAB</span></div>
+      <div class="game-title"><span id="gameCategory">FLICK</span><strong id="gameName">ONE TAP</strong></div>
+      <button class="plain-button exit-button" id="closeGame" title="Salir (Esc)">SALIR <span>×</span></button>
+    </header>
+    <main class="game-main">
+      <div class="game-metrics">
+        <div><span>PUNTOS</span><strong id="scoreValue">0</strong></div>
+        <div><span>PRECISIÓN</span><strong id="accuracyValue">—</strong></div>
+        <div><span>TIEMPO</span><strong id="timeValue">60</strong></div>
+      </div>
+      <div class="arena-wrap" id="arenaWrap">
+        <canvas id="arena" tabindex="0" aria-label="Campo de entrenamiento"></canvas>
+        <div class="mode-hint" id="modeHint">APUNTA Y HAZ CLIC</div>
+        <div class="arena-start" id="arenaCenter"><span id="arenaPrompt">LISTO CUANDO TÚ</span><button id="arenaStart" class="plain-button start-button">EMPEZAR</button></div>
+      </div>
+      <div class="control-bar">
+        <label class="control-field duration-field"><span>SESIÓN</span><select id="durationSelect"><option value="30">30 S</option><option value="60" selected>60 S</option><option value="90">90 S</option></select></label>
+        <div class="control-field"><span>VELOCIDAD</span><div class="button-set"><button class="choice-button" data-speed="slow">LENTO</button><button class="choice-button" data-speed="fast">RÁPIDO</button></div></div>
+        <div class="control-field"><span>OBJETIVO</span><div class="button-set"><button class="choice-button" data-size="small">PEQUEÑO</button><button class="choice-button selected" data-size="medium">MEDIANO</button><button class="choice-button" data-size="large">GRANDE</button></div></div>
+        <div class="control-field"><span>VISTA</span><div class="button-set"><button class="choice-button selected" data-mode="2d">2D</button><button class="choice-button" data-mode="3d">3D</button></div></div>
+        <div class="control-field three-d-controls"><span>SENS. ROBLOX</span><input id="cameraSensitivity" type="range" min="0.1" max="2" step="0.1" value="0.5"><output id="cameraSensitivityValue">0.5</output></div>
+        <div class="control-field three-d-controls zoom-controls"><span>ZOOM</span><button class="choice-button zoom-button" data-zoom="out" aria-label="Alejar cámara">−</button><button class="choice-button zoom-button" data-zoom="in" aria-label="Acercar cámara">+</button></div>
+        <button id="resetSession" class="plain-button reset-button">REINICIAR ↻</button>
+        <span class="escape-note">ESC PARA VOLVER</span>
+      </div>
+    </main>
+  </section>
+
+  <div class="result-backdrop hidden" id="resultModal" role="presentation">
+    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <img src="assets/eclipse-mark.svg" alt="" class="result-mark">
+      <p class="eyebrow" id="resultRecord">SESIÓN COMPLETADA</p>
+      <h2 id="resultTitle">Buen trabajo.</h2>
+      <div class="result-score"><span>PUNTOS</span><strong id="resultScore">0</strong></div>
+      <div class="result-details"><span>PRECISIÓN <b id="resultAccuracy">0%</b></span><span>IMPACTOS <b id="resultHits">0</b></span></div>
+      <div class="result-actions"><button id="playAgain" class="plain-button inverse-button">OTRA SESIÓN</button><button id="resultHome" class="plain-button">VOLVER AL INICIO</button></div>
+    </section>
+  </div>
+
+  <audio id="hitAudio" src="assets/eclipse-hit.mp3" preload="auto"></audio>
+  <audio id="homeMusic" src="assets/luna-loop.mp3" preload="auto" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
